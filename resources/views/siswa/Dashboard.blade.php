@@ -140,19 +140,10 @@
                                             <svg class="w-3.5 h-3.5 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                             </svg>
-                                            Borrowed: {{ \Carbon\Carbon::parse($order->tanggal_pinjam)->format('d M Y') }}
+                                            Borrowed: {{ $order->tanggal_pinjam }}
                                         </span>
                                         
-                                        @php
-                                            $daysBorrowed = \Carbon\Carbon::parse($order->tanggal_pinjam)->diffInDays(now());
-                                        @endphp
                                         
-                                        <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium {{ $daysBorrowed > 14 ? 'bg-red-100 text-red-700' : ($daysBorrowed > 7 ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700') }}">
-                                            <svg class="w-3.5 h-3.5 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                            </svg>
-                                            {{ $daysBorrowed }} {{ $daysBorrowed == 1 ? 'day' : 'days' }} ago
-                                        </span>
                                     </div>
                                 </div>
 
@@ -215,7 +206,6 @@
                                 <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Book</th>
                                 <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Borrowed Date</th>
                                 <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Returned Date</th>
-                                <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Duration</th>
                                 <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</th>
                             </tr>
                         </thead>
@@ -236,17 +226,12 @@
                                         </div>
                                     </td>
                                     <td class="px-6 py-4 text-sm text-slate-600">
-                                        {{ \Carbon\Carbon::parse($order->tanggal_pinjam)->format('d M Y') }}
+                                        {{ $order->tanggal_pinjam }}
                                     </td>
                                     <td class="px-6 py-4 text-sm text-slate-600">
-                                        {{ \Carbon\Carbon::parse($order->tanggal_kembali)->format('d M Y') }}
+                                        {{ $order->tanggal_kembali }}
                                     </td>
-                                    <td class="px-6 py-4">
-                                        @php
-                                            $duration = \Carbon\Carbon::parse($order->tanggal_pinjam)->diffInDays(\Carbon\Carbon::parse($order->tanggal_kembali));
-                                        @endphp
-                                        <span class="text-sm text-slate-600">{{ $duration }} {{ $duration == 1 ? 'day' : 'days' }}</span>
-                                    </td>
+                                    
                                     <td class="px-6 py-4">
                                         <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700">
                                             <svg class="w-3.5 h-3.5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">

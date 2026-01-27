@@ -24,7 +24,7 @@ return new class extends Migration
                 ->cascadeOnUpdate();
 
             $table->timestamp('tanggal_pinjam')->useCurrent();
-            $table->date('tanggal_kembali')->nullable();
+            $table->timestamp('tanggal_kembali')->nullable();
             $table->timestamps();
         });
     }

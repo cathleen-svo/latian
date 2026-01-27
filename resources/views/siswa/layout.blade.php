@@ -48,6 +48,14 @@
                             Pinjam Buku
                         </a>
 
+                        <!-- Return Book -->
+                        <a href="{{ url('/siswa/return') }}" class="group flex items-center px-4 py-3 text-sm font-medium rounded-xl transition-all duration-200 {{ request()->is('siswa/return*') ? 'bg-slate-900 text-white shadow-sm shadow-slate-300/50' : 'text-slate-500 hover:bg-gray-50 hover:text-slate-900' }}">
+                            <svg class="mr-3 h-5 w-5 shrink-0 {{ request()->is('siswa/return*') ? 'text-white' : 'text-slate-400 group-hover:text-slate-900' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
+                            </svg>
+                            Kembalikan Buku
+                        </a>
+
                         <!-- History -->
                         <a href="{{ url('/siswa/history') }}" class="group flex items-center px-4 py-3 text-sm font-medium rounded-xl transition-all duration-200 {{ request()->is('siswa/history*') ? 'bg-slate-900 text-white shadow-sm shadow-slate-300/50' : 'text-slate-500 hover:bg-gray-50 hover:text-slate-900' }}">
                             <svg class="mr-3 h-5 w-5 shrink-0 {{ request()->is('siswa/history*') ? 'text-white' : 'text-slate-400 group-hover:text-slate-900' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor">

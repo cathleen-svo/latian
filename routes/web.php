@@ -40,6 +40,8 @@ Route::middleware(['auth', 'role:siswa'])->prefix('siswa')->group(function(){
     Route::get('/dashboard', [SiswaController::class, 'dashboard']);
     Route::match(['get', 'post'], '/order/create', [SiswaController::class, 'createOrder']);
     Route::get('/history', [SiswaController::class, 'history']);
+    Route::get('/return', [SiswaController::class, 'returnBook']);
+    Route::post('/return/{id}', [SiswaController::class, 'processReturn'])->name('siswa.return.process');
 });
 
 

@@ -60,6 +60,11 @@
                     <input type="datetime-local" name="tanggal_pinjam" id="tanggal_pinjam" value="{{ old('tanggal_pinjam') ?? date('Y-m-d\TH:i', strtotime($order->tanggal_pinjam)) }}" class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg focus:border-slate-800 focus:ring-1 focus:ring-slate-800 outline-none transition-all text-slate-800" required>
                 </div>
 
+                <div class="space-y-1">
+                    <label for="tanggal_kembali" class="block text-sm font-medium text-slate-700">Return Date</label>
+                    <input type="datetime-local" name="tanggal_kembali" id="tanggal_kembali" value="{{ old('tanggal_kembali') ?? ($order->tanggal_kembali ? date('Y-m-d\TH:i', strtotime($order->tanggal_kembali)) : '') }}" class="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg focus:border-slate-800 focus:ring-1 focus:ring-slate-800 outline-none transition-all text-slate-800" >
+                </div>
+
                 <!-- Form Actions -->
                 <div class="pt-4 flex items-center justify-end gap-3 border-t border-gray-50">
                     <a href="{{ url('/orders') }}" class="px-4 py-2 text-sm font-medium text-slate-600 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-500 transition-all">Cancel</a>

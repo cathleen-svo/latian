@@ -87,7 +87,7 @@ class SiswaController extends Controller
             ]);
 
             // Decrease stock
-            $book->update(['stock' => $book->stock - 1]);
+            $book->decrement('stock');
 
             return redirect('/siswa/dashboard')->with('success', 'Book borrowed successfully!');
         }
@@ -111,5 +111,58 @@ class SiswaController extends Controller
         }
 
         return view('siswa.history', compact('history'));
+    }
+
+    /**
+     * Show return book page with active orders.
+     */
+    public function returnBook()
+    {
+        $user = Auth::user();
+        $anggota = $user->anggota;
+
+        $activeOrders = [];
+        if ($anggota) {
+            $activeOrders = Orders::with('book')
+                ->where('anggota_id', $anggota->id)
+                ->whereNull('tanggal_kembali')
+                ->orderBy('tanggal_pinjam', 'desc')
+                ->get();
+        }
+
+        return view('siswa.return', compact('activeOrders'));
+    }
+
+    /**
+     * Process book return.
+     */
+    public function processReturn(string $id)
+    {
+        $user = Auth::user();
+        $anggota = $user->anggota;
+
+        if (!$anggota) {
+            return redirect()->back()->withErrors(['error' => 'Your account is not linked to a member profile.']);
+        }
+
+        // Find the order and verify ownership
+        $order = Orders::where('id', $id)
+            ->where('anggota_id', $anggota->id)
+            ->whereNull('tanggal_kembali')
+            ->first();
+
+        if (!$order) {
+            return redirect()->back()->withErrors(['error' => 'Order not found or already returned.']);
+        }
+
+        // Set return date
+        $order->tanggal_kembali = now();
+        $order->save();
+
+        // Increment book stock
+        $book = Book::findOrFail($order->book_id);
+        $book->increment('stock');
+
+        return redirect('/siswa/return')->with('success', 'Buku berhasil dikembalikan!');
     }
 }

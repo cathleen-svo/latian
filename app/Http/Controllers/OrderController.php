@@ -29,7 +29,7 @@ class OrderController extends Controller
             $anggotas = anggota::all();
 
             return view('admin.Order.create' , compact(['books', 'anggotas']));
-        }
+     }
 
         if ($request->isMethod('post')){
             $validate = $request->validate([
@@ -38,11 +38,8 @@ class OrderController extends Controller
                 'tanggal_pinjam' => 'required',
             ]);
             $book = Book::findOrFail($request->book_id);
-            $order =[
-                'stock' => $book->stock - 1
-            ];
-            $book->update($order);
-
+          
+            $book->decrement('stock');
 
             Orders::create($validate);
 
@@ -90,6 +87,12 @@ class OrderController extends Controller
             'book_id' => 'required',
             'tanggal_pinjam' => 'required',
         ]);
+
+        if ($request->filled('tanggal_kembali') && $order->tanggal_kembali === null){
+            $validate['tanggal_kembali'] = $request->tanggal_kembali;
+            $book = Book::findOrFail($request->book_id);
+            $book->increment('stock');
+        }
 
         $order->update($validate);
 
